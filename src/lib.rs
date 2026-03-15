@@ -1,4 +1,4 @@
-//! Cron-like scheduling engine for clankers.
+//! Cron-like scheduling engine.
 //!
 //! Schedules are stored in memory and ticked by a background task. When a
 //! schedule fires, the engine emits a `ScheduleEvent` on a broadcast channel.

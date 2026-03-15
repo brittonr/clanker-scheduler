@@ -1,20 +1,34 @@
 [package]
-name = "clankers-scheduler"
+name = "clanker-scheduler"
 version = "0.1.0"
-edition.workspace = true
-license.workspace = true
+edition = "2024"
+license = "MIT"
 description = "Cron-like scheduling engine — define, persist, and tick scheduled tasks"
+keywords = ["scheduler", "cron", "timer", "tokio"]
+categories = ["asynchronous"]
+repository = "https://github.com/brittonr/clanker-scheduler"
 
 [dependencies]
-chrono = { workspace = true }
+chrono = { version = "0.4", features = ["serde"] }
 parking_lot = "0.12"
-serde = { workspace = true }
-serde_json = { workspace = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 tokio = { version = "1", features = ["rt", "time", "sync", "macros"] }
 tokio-util = { version = "0.7", features = ["codec"] }
-tracing = { workspace = true }
-uuid = { workspace = true }
+tracing = "0.1"
+uuid = { version = "1", features = ["v4", "serde"] }
 
 [dev-dependencies]
 tempfile = "3"
 tokio-test = "0.4"
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros"] }
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+doc_markdown = "allow"
+cast_possible_wrap = "allow"
+return_self_not_must_use = "allow"
